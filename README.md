@@ -1,19 +1,23 @@
-# Quizzo – Live-Quiz für mehrere Spieler
+# Quizzo
 
-Eigenes Quiz-Spiel im Stil von Kahoot: Host erstellt Quizze, Spieler treten per PIN bei.
-Quizze werden im Browser des Hosts gespeichert (localStorage). Es ist keine Datenbank nötig.
+Live-Quiz für Gruppen (Kahoot-Alternative), Node.js + Express + Socket.IO.
 
-## Lokal testen
+## Lokal starten
     npm install
-    npm start
-Dann http://localhost:3000 öffnen (Host in einem Tab, Spieler in weiteren Tabs oder auf dem Handy im selben WLAN).
+    npm start        # http://localhost:3000
 
-## Kostenlos online stellen (Render.com)
-1. Ordner in ein neues GitHub-Repository hochladen.
-2. Auf render.com anmelden → New → Web Service → Repository wählen.
-3. Runtime: Node · Build Command: `npm install` · Start Command: `npm start` · Instance Type: Free.
-4. Nach dem Deploy bekommst du eine Adresse wie https://quizzo-xxxx.onrender.com. Diese teilst du mit den Spielern.
+## Online (Render, kostenlos)
+Repository auf GitHub, bei Render "Web Service": Build `npm install`, Start `npm start`.
+Im Gratis-Tarif schläft der Dienst nach ca. 15 Min. ohne Aktivität ein (Start dauert dann ca. 1 Min.). Vor dem Spiel einmal die Seite öffnen.
 
-Hinweise zum kostenlosen Tarif: Nach ca. 15 Minuten ohne Besuch schläft der Server ein, der erste Aufruf dauert dann
-etwa eine Minute. Öffne die Seite also kurz vor dem Spiel. Laufende Spiele liegen im Arbeitsspeicher.
-Alternativen: Railway, Fly.io oder Glitch. Reine statische Hoster (GitHub Pages, Netlify) gehen nicht, da ein Server nötig ist.
+## Funktionen
+- Spiel mit 6-stelliger PIN und QR-Code, Charakterwahl (20 Originalfiguren)
+- Eigene Quizze (mit Bildern), 3 fertige Quizze, Export/Import als Datei
+- Zeit-Bonus plus Serien-Bonus, Live-Zähler "X von Y offen", automatisches Weiterschalten
+- Wiedereinstieg nach Verbindungsabbruch (Spieler und Host), Bildschirm bleibt an
+- Beitritt zwischen den Fragen, Endstand mit Podium, Auszeichnungen und CSV-Export
+- Lautstärke, Große Schrift, arabisch-ruhige Hintergrundmusik (synthetisiert)
+- Schrift (Outfit, SIL OFL) liegt im Ordner public/fonts, keine Verbindung zu Google
+
+## Dateien
+server.js (Server) · public/index.html (Oberfläche) · public/avatars.js · public/quizzes.js · public/fonts/
